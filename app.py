@@ -90,7 +90,6 @@ def _cron_job_definitions(target_url):
         },
     ]
 
-
 def _normalize_job_url(url):
     parsed = urlparse((url or "").strip())
     scheme = (parsed.scheme or "https").lower()

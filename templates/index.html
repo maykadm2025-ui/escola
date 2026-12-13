@@ -350,26 +350,27 @@
             display: none;
         }
 
+        /* Filtro da pesquisa: vale para desktop e mobile */
+        #viewer.search-active > :not(.has-match) {
+            display: none !important;
+        }
+
+        #viewer.search-active > .has-match {
+            display: block !important; 
+            width: 100%; 
+            margin: 10px 0;
+        }
+
+        #viewer.search-active > table.has-match {
+            display: table !important;
+        }
+
+        #viewer.search-active table.has-match tr:not(:first-child):not(.has-match) {
+            display: none !important;
+        }
+
         @media (max-width: 600px) {
             .main-content { margin-top: 190px; }
-            
-            #viewer.search-active > :not(.has-match) {
-                display: none !important;
-            }
-
-            #viewer.search-active > .has-match {
-                display: block !important; 
-                width: 100%; 
-                margin: 10px 0;
-            }
-
-            #viewer.search-active > table.has-match {
-                display: table !important;
-            }
-
-            #viewer.search-active table.has-match tr:not(:first-child):not(.has-match) {
-                display: none !important;
-            }
             
             .desktop-actions {
                 display: none !important;
@@ -1078,6 +1079,23 @@
     };
 //teste
     document.getElementById("searchInput").onkeypress = e => { if (e.key === "Enter") performSearch(); };
+</script>
+
+<script>
+    // Bloqueio do botão direito, F12 e atalhos de código-fonte
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    document.addEventListener('keydown', e => {
+        const k = (e.key || '').toLowerCase();
+        const bloqueado =
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(k)) ||
+            (e.ctrlKey && ['u', 's'].includes(k)) ||
+            (e.metaKey && e.altKey && ['KeyI', 'KeyJ', 'KeyC', 'KeyU'].includes(e.code)) ||
+            (e.metaKey && k === 's');
+
+        if (bloqueado) e.preventDefault();
+    }, true);
 </script>
 </body>
 </html>
